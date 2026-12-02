@@ -719,65 +719,6 @@ footer{padding:40px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--f
   .lb img{border-radius:14px}
 }
 
-/* ---------- dashboard ---------- */
-.dash{position:fixed;inset:0;z-index:100;background:rgba(4,4,7,.82);backdrop-filter:blur(18px);display:none;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
-.dash.open{display:flex}
-.dash-shell{flex:1;display:grid;grid-template-rows:auto 1fr;border-radius:28px;border:1px solid var(--line);background:#0E0D14;overflow:hidden;max-width:1200px;margin-inline:auto;width:100%}
-.dash-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.dash-top h2{font-size:20px;margin-inline-end:auto}
-.status-txt{font-size:14px;color:var(--muted)}
-.status-txt.dirty{color:var(--peach)}
-.dash-main{display:grid;grid-template-columns:210px 1fr;min-height:0}
-.dash-nav{border-inline-end:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
-.dash-nav button{text-align:start;padding:11px 14px;border-radius:14px;color:var(--muted);font-size:15px}
-.dash-nav button[aria-selected=true]{background:rgba(185,166,255,.12);color:var(--ink)}
-.dash-body{overflow:auto;padding:24px;min-height:0}
-.dash-body h3{font-size:19px;margin-bottom:6px}
-.hint{color:var(--muted);font-size:14px;margin-bottom:18px}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fgrid .full{grid-column:1/-1}
-.f{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-.f input,.f textarea,.f select{font:inherit;font-size:15px;color:var(--ink);background:#17151F;border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
-.f textarea{resize:vertical;line-height:1.6}
-.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--lilac)}
-.f-check{display:flex;align-items:center;gap:10px;color:var(--ink)}
-.f-check input{width:18px;height:18px;accent-color:var(--violet)}
-.item{border:1px solid var(--line);border-radius:20px;background:#12111A;margin-bottom:12px}
-.item>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
-.item>summary::-webkit-details-marker{display:none}
-.item>summary .grow{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .inner{padding:4px 16px 18px}
-.mini-btn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted)}
-.mini-btn:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
-.mini-btn.danger:hover{color:#FF7A66;border-color:rgba(255,122,102,.4)}
-.imgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.imgbox{position:relative;width:96px;height:96px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.imgbox img,.imgbox video,.imgbox .ph{width:100%;height:100%;object-fit:cover}
-.imgbox button{position:absolute;top:4px;inset-inline-end:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.7);display:grid;place-items:center}
-.upl{width:96px;height:96px;border-radius:14px;border:1px dashed rgba(185,166,255,.35);color:var(--lilac);display:grid;place-items:center;font-size:13px;text-align:center;padding:6px}
-.add-btn{width:100%;padding:14px;border-radius:16px;border:1px dashed rgba(185,166,255,.35);color:var(--lilac);font-weight:500}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.wcard{border:1px solid var(--line);border-radius:18px;padding:10px;background:#12111A;display:grid;gap:8px}
-.wcard .imgbox{width:100%;height:150px}
-.row-actions{display:flex;gap:6px;justify-content:flex-end}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(20px);z-index:120;padding:12px 20px;border-radius:99px;background:#1D1B26;border:1px solid var(--line);font-size:15px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%)}
-.gate{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:20px;background:rgba(4,4,7,.82);backdrop-filter:blur(18px)}
-.gate.open{display:grid}
-.gate-card{width:min(360px,100%);padding:28px 24px 24px;border-radius:28px;background:#0E0D14;border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px -30px rgba(0,0,0,.8);text-align:center}
-.gate-card p{font-size:15px;color:var(--muted);margin-bottom:16px}
-.gate-card input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#17151F;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-align:center;letter-spacing:.12em}
-.gate-card input:focus{outline:none;border-color:var(--lilac)}
-.gate-card button{width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--ink);color:#08070C;font-weight:700}
-.gate-card.bad{animation:gate-shake .42s ease}
-@keyframes gate-shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-@media (max-width:760px){
-  .dash-main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .dash-nav{flex-direction:row;border-inline-end:0;border-bottom:1px solid var(--line);padding:10px}
-  .dash-nav button{white-space:nowrap}
-  .fgrid{grid-template-columns:1fr}
-  .dash-body{padding:16px}
-}
 @media (prefers-reduced-motion:reduce){
   .pcard:hover .pmedia img,.gallery .g-item:hover img{transform:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -948,36 +889,6 @@ footer{padding:40px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--f
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="تفاصيل العمل" data-own data-lenis-prevent><div class="modal-card" id="modal-card"></div></div>
 
-<div class="gate" id="gate" data-own data-lenis-prevent>
-  <form class="gate-card" id="gate-form" autocomplete="off">
-    <p>أدخل كلمة السر</p>
-    <input type="password" id="gate-pass" name="pass" inputmode="text" autocomplete="off" aria-label="كلمة السر">
-    <button type="submit" class="btn btn-light">دخول</button>
-  </form>
-</div>
-<div class="dash" id="dash" data-own>
-  <div class="dash-shell">
-    <div class="dash-top">
-      <h2>لوحة التحكم</h2>
-      <span class="status-txt" id="dash-status">كل شي منشور</span>
-      <button class="btn btn-light btn-sm" type="button" id="publish-btn">نشر التعديلات</button>
-      <button class="btn btn-glass btn-sm" type="button" id="dash-close">إغلاق</button>
-    </div>
-    <div class="dash-main">
-      <div class="dash-nav" role="tablist">
-        <button type="button" role="tab" data-dt="profile">الملف الشخصي</button>
-        <button type="button" role="tab" data-dt="projects">المشاريع</button>
-        <button type="button" role="tab" data-dt="works">الأعمال المنفصلة</button>
-        <button type="button" role="tab" data-dt="services">الخدمات</button>
-        <button type="button" role="tab" data-dt="contacts">وسائل التواصل</button>
-        <button type="button" role="tab" data-dt="settings">الخاتمة والإعدادات</button>
-      </div>
-      <div class="dash-body" id="dash-body" data-lenis-prevent></div>
-    </div>
-  </div>
-</div>
-<input type="file" id="file-in" hidden data-own>
-<div class="toast" id="toast" data-own></div>
 
 <script type="application/json" id="pf-data" data-own>{"site":{"dir":"rtl","name":"جوكر","role":"جوكر إبداعي","hello":"متاح لمشاريع جديدة","headline":"جوكر\nومصمم كرييتف","intro":"الورقة الرابحة اللي تقلب اللعبة لصالحك، بالحملات، الاستراتيجيات وبكل الشاشات.","bio":"مبدعة .. أبني اتجاهات واستراتيجيات بصرية تجذبك وتعجبك، وتوافق توجهاتك وأهم شي .. توصل أفكارك.\n+++\nأحب أبني هويات للحملات والبراندات وأشتغل على منشورات، أعرف للمطبوعات بس نتهاوش شوي، و**أموووووووت** بالإلستريشنز والواجهات والستيكرز.\n\nومو بس أصمم أنا **جوكر** ..\n\nلي بالتسويق خصوصاً متاجر **سلة** — ذولي اشتغلت عليهم سنين. أربط البكسلز وأطلق حملات وأحسّن الظهور بمحركات البحث. أشتغل على أدوات قوقل وأدوات الترويج وسيمرش بعد.\n\nوابني خطط تسويقية وأحط كي بي آيز بس أتهاوش مع العملاء .. أحياناً **يعصبوني**.\n\nوما يحتاج أقول .. إني أكتب محتوى وأدقق نصوص. خلاص شكلي **أفتح شركة**.\n\nدقيقة ترا تخصصي حاسب و**أبرمج**   و ....... ولا أقولك دق عليّ أعلمك.","facts":["أصمم إتجاهات بصرية للبراندات والحملات وأصمم منشورات ومطبوعات والستريشنز من الصفر","أبني حملات واستراتيجيات تسويقية رهيبة بعد ما أسوي دراسات للسوق وأروج وأربط أدوات التتبع وأحسن الظهور بمحركات البحث","أكتب محتوى ونصوص إبداعية تلامس المستخدم وتفهم احتياجاته","أبرمج وأبني مواقع وأنظمة"],"location":"القصيم، بريدة","available":true,"memoji":"memoji.webp","memojiType":"image","ctaBold":"ودك نسوي","ctaScript":"شي كرييتف","ctaLine":"عندك فكرة، علامة جديدة، أو حملة قريبة؟","ctaButton":"خلني أساعدك","ctaEmail":"lamaalmushyqih@gmail.com","givenName":"لمى المشيقح"},"projects":[{"id":"p-majestic","title":"ماجستيك","client":"ماجستيك","year":"2026","category":"هوية بصرية","kind":"هوية بصرية","kicker":"هوية بصرية · بنية تحتية وعقارات","tags":["هوية بصرية","شعار","ألوان","مطبوعات","عقارات"],"summary":"هوية بصرية كاملة لشركة بنية تحتية وعقارات.","description":"هوية بصرية كاملة لشركة ماجستيك، في البنية التحتية والعقارات.\nالشعار يجمع بين أيقونة نمو وثبات، والكلمة بالعربي والإنجليزي.\nالألوان: كحلي #0E3041، برتقالي #FF7C48، بيبي بلو، وأوف وايت.\nمن الشعار الأساسي والأيقونة، للخطوط الإنجليزية والعربية، للاتجاه الصوري، لحد الظهور على الواجهات والحواجز واللوحات والكتيبات.\nالرسالة: نشيد ما يليق بوطن عظيم.","cover":"work/majestic/00-cover.png","hue":200,"group":"identity","featured":false,"spotlight":true,"images":[{"src":"work/majestic/01-system.png","label":"نظام الشعار","sub":"Logo System"},{"src":"work/majestic/02-cards.png","label":"تطبيقات الشعار","sub":"Logo Applications"},{"src":"work/majestic/03-logo.png","label":"الشعار الأساسي","sub":"Primary Logo"},{"src":"work/majestic/04-icon.png","label":"أيقونة العلامة","sub":"Brand Icon"},{"src":"work/majestic/05-colors.png","label":"ألوان العلامة","sub":"Color Palette"},{"src":"work/majestic/06-en-font.png","label":"الخط الإنجليزي","sub":"IvyPresto Display"},{"src":"work/majestic/07-ar-font.png","label":"الخط العربي","sub":"Almarai"},{"src":"work/majestic/08-photo.png","label":"الاتجاه الصوري","sub":"Photography Direction"},{"src":"work/majestic/09-hoarding.png","label":"حواجز الموقع","sub":"Construction Hoarding"},{"src":"work/majestic/10-posters.png","label":"لوحات خارجية","sub":"Outdoor Posters"},{"src":"work/majestic/11-brochure.png","label":"الكتيب — نشيد ما يليق بوطن عظيم","sub":"Building What a Great Nation Deserves"}]},{"id":"p-lvt","title":"LVT","client":"Legacy Virtual Technologies","year":"2026","category":"هوية بصرية","kind":"هوية بصرية","kicker":"هوية بصرية · واقع افتراضي","tags":["هوية بصرية","شعار","واقع افتراضي","ألوان","مطبوعات"],"summary":"هوية بصرية لشركة سعودية متخصصة في حلول الواقع الافتراضي باسم LVT.","description":"هوية بصرية لشركة Legacy Virtual Technologies — LVT، شركة سعودية تبني حلول واقع افتراضي وعوالم رقمية واقعية، وتدرّب المواهب الوطنية بما يتماشى مع رؤية ٢٠٣٠.\nالشعار بحلقة معدنية تشبه نظارة VR، والاسم بخط حديث نظيف.\nالألوان: فحمي زيتوني #141911، وذهبي شامبين #B5AB8A.\nمن الشعار الأفقي والعمودي، للألوان والخطوط (Almarai وPing)، لحد الورق الرسمي والكروت والمجلد — حضور تقني فاخر يناسب عالم الـVR.","cover":"work/lvt/00-cover.png","images":[{"src":"work/lvt/00-cover.png","label":"غلاف الهوية","sub":"Brand Cover"},{"src":"work/lvt/01-logo-horizontal.png","label":"الشعار الأفقي","sub":"Horizontal Logo"},{"src":"work/lvt/02-logo-stacked.png","label":"الشعار العمودي","sub":"Stacked Logo"},{"src":"work/lvt/03-colors.png","label":"ألوان العلامة","sub":"Color Palette"},{"src":"work/lvt/04-fonts.png","label":"خطوط العلامة","sub":"Brand Fonts"},{"src":"work/lvt/05-letterhead.png","label":"الورق الرسمي","sub":"Letterhead"},{"src":"work/lvt/06-cards.png","label":"بطاقة العمل","sub":"Business Card"},{"src":"work/lvt/07-folder.png","label":"المجلد","sub":"Folder"}],"hue":45,"group":"identity","featured":false,"spotlight":true},{"id":"p-joey","title":"جوي","client":"جوي","year":"2026","category":"هوية بصرية","kind":"هوية بصرية","kicker":"هوية بصرية · مشروبات طبيعية","tags":["هوية بصرية","تغليف","عبوات","ألوان","مشروبات"],"summary":"هوية بصرية نابضة بالحياة لمشروبات طبيعية منعشة.","description":"جوي علامة تجارية متخصصة في المشروبات الطبيعية، تجمع بين الانتعاش والحيوية والتنوع في النكهات.\n\nعملت على تطوير الهوية البصرية للعلامة بأسلوب عصري وجريء يعكس طبيعة المنتجات وشخصية البراند المرحة، من خلال توظيف الألوان المميزة لكل نكهة، وتصميم العبوات والعناصر الجرافيكية بأسلوب متناسق يمنح العلامة حضورًا بصريًا لافتًا.\n\nركز المشروع على بناء تجربة بصرية متكاملة تعزز تميّز المنتجات، وتخلق ارتباطًا واضحًا بين هوية العلامة وتنوع مشروباتها، مع الحفاظ على الاتساق في مختلف التطبيقات التسويقية.","cover":"work/joey/cover-ice.png","hue":330,"group":"identity","featured":false,"spotlight":true,"images":[{"src":"work/joey/01-design.png","label":"التصميم — واجهات وخلفيات العبوات","sub":"Label Design"},{"src":"work/joey/02-cans.png","label":"شكل العلب — جميع النكهات","sub":"Can Forms"},{"src":"work/joey/04-pink.png","label":"شكل العلب — على سطح وردي","sub":"Pink Surface"},{"src":"work/joey/05-held.png","label":"التوظيف — مجموعة باليد","sub":"Held Lineup"},{"src":"work/joey/06-cheers.png","label":"التوظيف — تحت السماء","sub":"Lifestyle Cheers"},{"src":"work/joey/cover-ice.png","label":"على الثلج","sub":"Chilled on Ice"}]},{"id":"p-nakod","title":"يلا نكود","client":"شركة مراحل التقنية","year":"2026","category":"هوية برنامج","kicker":"برنامج مراحل التدريبي لخريف 2026","tags":["هوية برنامج","اتجاه بصري","إطلاق","تايبوغرافي"],"summary":"هوية برنامج مراحل التدريبي لخريف 2026","description":"هوية بصرية لبرنامج مراحل التدريبي لخريف 2026 تحت اسم يلا نكود.\nلغة بكسل هندسية، بنفسجي جريء، وخط عربي يحوّل محتوى تدريبي لإعلان يتحمّسون له.\nمن الشعار للبوسترات لإعلان الإطلاق — كله نفس النظام.","cover":"work/nakod/02-wordmark.jpg","images":[{"src":"work/nakod/01-poster.jpg","label":"إعلان الإطلاق","sub":"Launch Poster"},{"src":"work/nakod/02-wordmark.jpg","label":"الشعار الأساسي","sub":"Primary Wordmark"},{"src":"work/nakod/03-posters.jpg","label":"نظام البوسترات","sub":"Poster System"},{"src":"work/nakod/04-type.jpg","label":"الخط العربي للهوية","sub":"Arabic Type for Identity"},{"src":"work/nakod/05-mark.jpg","label":"المارك الهندسي","sub":"Geometric Mark"},{"src":"work/nakod/06-mark-set.jpg","label":"تطبيقات المارك","sub":"Mark Colorways"}],"hue":270,"group":"identity","featured":false,"spotlight":true,"kind":"هوية بصرية"},{"id":"p-beflow","title":"بي فلو","client":"بي فلو","year":"2026","category":"منشورات سوشال ميديا","kind":"محتوى إبداعي","kicker":"منشورات · سوشال ميديا","tags":["منشورات","سوشال","تطبيق","تعليم","محتوى"],"summary":"منشورات سوشال ميديا لبي فلو، منصة إدارة عمليات المراكز التعليمية.","description":"بي فلو منصة لإدارة عمليات المراكز التعليمية.\nاشتغلت على سلسلة منشورات سوشال ميديا تعكس هوية البراند، وتشرح قيمة المنصة للمستفيدين والمراكز وأولياء الأمور بأسلوب بصري واضح ومتسق.\nمن إطارات الهوية، لمنشورات السؤال والقيمة، لحد رسائل ولي الأمر ودعوة الحفظ والتفاعل.","cover":"work/beflow/00-cover.png","hue":265,"group":"content","featured":false,"spotlight":true,"images":[{"src":"work/beflow/09-post.png","label":"لحظة الأسرة","sub":"Family Moment"},{"src":"work/beflow/08-post.png","label":"رسالة لولي الأمر","sub":"Parent Message"},{"src":"work/beflow/07-post.png","label":"تسهيلات الأخصائي","sub":"Specialist Tools"},{"src":"work/beflow/06-post.png","label":"إدارة أوضح","sub":"Clearer Management"},{"src":"work/beflow/05-post.png","label":"الخطط والمناهج","sub":"Plans & Curricula"},{"src":"work/beflow/04-post.png","label":"لوحة التحكم","sub":"Dashboard Post"},{"src":"work/beflow/03-post.png","label":"سؤال الجمهور","sub":"Audience Question"},{"src":"work/beflow/02-post.png","label":"إطار الهوية","sub":"Brand Frame"},{"src":"work/beflow/01-post.png","label":"التطبيق والتقارير","sub":"App & Reports"}],"galleryLayout":"posts-3"},{"id":"p-scope","title":"الاتجاه البصري لسكوب ميديا","client":"سكوب ميديا","year":"2026","category":"اتجاه بصري","kicker":"دليل هوية · يوليو 2026","tags":["اتجاه بصري","ألوان","خطوط","أيقونات","تطبيقات"],"summary":"اتجاه بصري كامل لسكوب ميديا — كل النظام ما عدا الشعار","description":"اتجاه بصري لشركة سكوب ميديا. الشعار كان جاهز، والشغل على باقي النظام: الوصف التعريفي، الألوان، الخطوط عربي وإنجليزي، الأيقونات، نمط الصور، وتطبيقات الهوية من البطاقة للكرت للقرطاسية.\nالإحساس: أسود غامق، أخضر نمو، ولمسة برتقالي نارية.","cover":"work/scope/09-imagery.jpg","images":[{"src":"work/scope/01-cover.jpg","label":"غلاف الدليل","sub":"Brand Guidelines Cover"},{"src":"work/scope/03-descriptor.jpg","label":"الوصف التعريفي","sub":"Brand Descriptor"},{"src":"work/scope/04-colors.jpg","label":"ألوان الهوية","sub":"Color Palette"},{"src":"work/scope/05-font-en.jpg","label":"الخطوط — Alexandria","sub":"English Type"},{"src":"work/scope/06-font-ar-display.jpg","label":"خط العناوين — زين","sub":"Arabic Display Type"},{"src":"work/scope/07-font-ar-body.jpg","label":"خط الفقرات — كيه أو سانس","sub":"Arabic Body Type"},{"src":"work/scope/08-icons.jpg","label":"الرموز التوضيحية","sub":"Icon System"},{"src":"work/scope/09-imagery.jpg","label":"نمط الصور","sub":"Brand Imagery"},{"src":"work/scope/10-cards.jpg","label":"تطبيقات الهوية — البطاقات","sub":"Business Cards"},{"src":"work/scope/11-badge.jpg","label":"تطبيقات الهوية — كرت الموظف","sub":"ID Badge"},{"src":"work/scope/12-stationery.jpg","label":"تطبيقات الهوية — القرطاسية","sub":"Stationery"},{"src":"work/scope/13-pens.jpg","label":"تطبيقات الهوية — الأقلام","sub":"Pens"},{"src":"work/scope/14-cups.jpg","label":"تطبيقات الهوية — الأكواب","sub":"Cups"}],"hue":140,"group":"identity","featured":false,"spotlight":true,"kind":"اتجاه بصري"},{"id":"p-dhamen","title":"ضامن","client":"ضامن","year":"2026","category":"اتجاه بصري","kind":"اتجاه بصري","kicker":"اتجاه بصري · منتج ضامن","tags":["اتجاه بصري","شعار","ألوان","سوشال","بودكاست"],"summary":"اتجاه بصري لمنتج ضامن: شعار، ألوان، وسوشال على أرضية غامقة.","description":"اتجاه بصري لمنتج ضامن.\nالشعار يبني حرف الضاد كحماية، والألوان أزرق وكحلي وبنفسجي على أرضية غامقة.\nمن الشعار الأساسي للألوان، للاتجاه الجرافيكي والسوشال، لسلوقن «خلها على ضامن» و«ادفع ضامن»، للصورة والهايلايت ومنشورات لينكدإن، لحد ظهور بودكاست بين.","cover":"work/dhamen/cover-bain.png","images":[{"src":"work/dhamen/01-deck.png","label":"غلاف الاتجاه","sub":"Creative Direction Deck"},{"src":"work/dhamen/02-logo.png","label":"الشعار الأساسي","sub":"Primary Logo"},{"src":"work/dhamen/03-colors.png","label":"ألوان الهوية","sub":"Brand Colors"},{"src":"work/dhamen/04-graphic.png","label":"الاتجاه الجرافيكي","sub":"Graphic Direction"},{"src":"work/dhamen/05-social.png","label":"اتجاهات الظهور في وسائل التواصل","sub":"Social Media Direction"},{"src":"work/dhamen/06-slogan.png","label":"السلوقن الأساسي — خلها على ضامن","sub":"Primary Slogan"},{"src":"work/dhamen/07-pay.png","label":"السلوقن الثانوي — ادفع ضامن","sub":"Secondary Slogan"},{"src":"work/dhamen/08-photo.png","label":"الاتجاه الصوري","sub":"Photography Direction"},{"src":"work/dhamen/09-highlights.png","label":"نظام الهايلايت","sub":"Highlight System"},{"src":"work/dhamen/10-linkedin.png","label":"منشورات لينكدإن","sub":"LinkedIn Posts"},{"src":"work/dhamen/11-podcast.png","label":"شعار بودكاست بين","sub":"Bain Podcast Mark"},{"src":"work/dhamen/12-story.png","label":"شرح الشعار وسبب التسمية","sub":"Logo Story"},{"src":"work/dhamen/13-player.png","label":"ظهور البودكاست","sub":"Podcast Player"},{"src":"work/dhamen/14-presence.png","label":"اتجاه ظهور بودكاست بين","sub":"Podcast Presence"}],"hue":210,"group":"identity","featured":false,"spotlight":true},{"id":"p-qudurati","title":"حملة القبول والتسجيل","client":"مركز قدراتي","year":"2026","category":"اتجاه بصري","kicker":"اتجاه بصري · مركز قدراتي","tags":["اتجاه بصري","حملة قبول","سوشال","إعلان رقمي","مطبوعات"],"summary":"اتجاه بصري لحملة القبول والتسجيل في قدراتي","description":"اتجاه بصري لحملة القبول والتسجيل في مركز قدراتي لعام 2026.\nنظام لوني برتقالي وأخضر وشريط وردي يربط الصورة بالرسالة: الخبرة تفرق.\nمن مفتاح السنة وخط التسجيل، لمنشورات الرعاية والنقل، لإعلانات رقمية وبروشور مطبوع.","cover":"work/qudurati/00-cover.jpg","images":[{"src":"work/qudurati/03-post-girl.jpg","label":"منشور الرعاية النهارية","sub":"Daycare Post"},{"src":"work/qudurati/02-enroll.jpg","label":"للعام الجديد.. قم بتسجيلهم","sub":"Enrollment Line"},{"src":"work/qudurati/01-year.jpg","label":"مفتاح السنة — ٢٦","sub":"Campaign Key Visual"},{"src":"work/qudurati/06-transport.jpg","label":"النقل الآمن — منطقة القصيم","sub":"Transport Visual"},{"src":"work/qudurati/05-access.jpg","label":"وصول أوسع وخدمة أقرب","sub":"Access Line"},{"src":"work/qudurati/04-photo-boy.jpg","label":"الاتجاه الصوري","sub":"Photography Direction"},{"src":"work/qudurati/07-start.jpg","label":"إعلان رقمي — بداية العام التأهيلي","sub":"Digital Ad — Start Date"},{"src":"work/qudurati/08-hours.jpg","label":"إعلان رقمي — توقيت اليوم الدراسي","sub":"Digital Ad — School Hours"},{"src":"work/qudurati/09-brochure.jpg","label":"بروشور مطبوع — ابدأ اليوم","sub":"Printed Brochure"}],"hue":18,"group":"identity","featured":false,"spotlight":true,"kind":"اتجاه بصري","galleryLayout":"posts-3"},{"id":"p-khutuwat","title":"خطوات التواصل","client":"مركز خطوات التواصل","year":"2026","category":"هوية بصرية","kicker":"هوية بصرية · رعاية نهارية","tags":["هوية بصرية","شعار","ألوان","مطبوعات","بيئة المركز"],"summary":"هوية بصرية كاملة لمركز رعاية نهارية.","description":"هوية بصرية لمركز رعاية نهارية اسمه خطوات التواصل.\nالشعار يحوّل الحرف لطفل يخطو، والألوان تلعب بين أزرق التواصل، ووردي المرح، وأخضر النمو، وأصفر الفصول.\nمن الشعار الأساسي والثانوي، للمساحة الآمنة والألوان، للكروت والقرطاسية وأوراق الأنشطة، لحد ظهور المركز في الاستقبال ومنطقة الألعاب.\nالرسالة: بيئة آمنة ومحفزة لنمو طفلك.","cover":"work/khutuwat/00-cover.png","images":[{"src":"work/khutuwat/01-logo.png","label":"الشعار الأساسي","sub":"Primary Wordmark"},{"src":"work/khutuwat/02-mark.png","label":"الشعار الثانوي","sub":"Secondary Mark"},{"src":"work/khutuwat/03-clearspace.png","label":"المساحة الآمنة","sub":"Clear Space"},{"src":"work/khutuwat/04-colors.png","label":"ألوان العلامة","sub":"Color Palette"},{"src":"work/khutuwat/05-photo.png","label":"الاتجاه الصوري","sub":"Photography Direction"},{"src":"work/khutuwat/06-cards.png","label":"تطبيقات الهوية — الكروت","sub":"Cards"},{"src":"work/khutuwat/07-stationery.png","label":"تطبيقات الهوية — القرطاسية","sub":"Stationery"},{"src":"work/khutuwat/08-activities.png","label":"أوراق الأنشطة","sub":"Activity Sheets"},{"src":"work/khutuwat/09-space.png","label":"ظهور المركز","sub":"Space & Reception"},{"src":"work/khutuwat/10-campaign.png","label":"الحملة — بيئة آمنة ومحفزة","sub":"Campaign Line"}],"hue":330,"group":"identity","featured":false,"spotlight":true},{"id":"p-rawabet","title":"حملة الإنطلاق - يلا نسولف سوا","client":"مركز روابط التواصل التخصصي","year":"2026","category":"اتجاه بصري","kicker":"اتجاه براند + حملة يلا نسولف سوا","tags":["اتجاه بصري","براند","حملة إطلاق","سوشال","مطبوعات","أوتدور"],"summary":"اتجاه بصري كامل لحملة إطلاق المركز","description":"اتجاه بصري لبراند مركز روابط التواصل التخصصي، واتجاه بصري لحملة الانطلاق «يلا نسولف سوا».\nللبراند: الألوان، سلوقن «معًا نتواصل»، الاتجاه الصوري والجرافيكي، السوشال، الهايلايت، والمطبوعات.\nللحملة: لوك أب يلا نسولف سوا، ظهور الإطلاق، وإعلانات الشوارع.","cover":"work/rawabet/00-cover.jpg","images":[{"src":"work/rawabet/03-colors.jpg","label":"البراند — ألوان الهوية","sub":"Brand Colors"},{"src":"work/rawabet/04-slogan.jpg","label":"البراند — سلوقن معًا نتواصل","sub":"Brand Slogan"},{"src":"work/rawabet/05-photo.jpg","label":"البراند — الاتجاه الصوري","sub":"Photography Direction"},{"src":"work/rawabet/06-graphic.jpg","label":"البراند — الاتجاه الجرافيكي","sub":"Graphic Direction"},{"src":"work/rawabet/07-social.jpg","label":"البراند — ظهور السوشال","sub":"Social Media Direction"},{"src":"work/rawabet/08-highlights.jpg","label":"البراند — نظام الهايلايت","sub":"Highlight System"},{"src":"work/rawabet/09-badges.jpg","label":"البراند — كروت المطبوعات","sub":"Print — ID Badges"},{"src":"work/rawabet/10-print.jpg","label":"البراند — الفولدر والورق","sub":"Print — Folder & Letterhead"},{"src":"work/rawabet/11-campaign.jpg","label":"الحملة — لوك أب يلا نسولف سوا","sub":"Launch Lockup"},{"src":"work/rawabet/12-presence.jpg","label":"الحملة — ظهور الإطلاق","sub":"Launch Presence"},{"src":"work/rawabet/13-outdoor.jpg","label":"الحملة — إعلان الشارع العمودي","sub":"Outdoor Vertical"},{"src":"work/rawabet/14-billboard.jpg","label":"الحملة — إعلان الشارع العريض","sub":"Outdoor Billboard"}],"hue":168,"group":"marketing","featured":true,"spotlight":true,"kind":"اتجاه بصري"},{"id":"p-active","title":"حملة اليوم الوطني","client":"مركز آكتف موفمنت","year":"2026","category":"حملة سوشال","kicker":"حملة وطنية · سبتمبر 2026","tags":["حملة سوشال","اليوم الوطني","ستوري","تفاعلي"],"summary":"حملة اليوم الوطني 96 لمركز آكتف موفمنت","description":"حملة اليوم الوطني 96 لمركز آكتف موفمنت.\nمن إعلان تشويقي لتواريخ 23 و24 سبتمبر، لستوري العرض، لسؤال تفاعلي، لمنشورات «عزنا بطبعنا» بخصم يصل 35٪ على الخدمات.","cover":"work/active/00-cover.jpg","images":[{"src":"work/active/01-teaser.jpg","label":"الإعلان التشويقي","sub":"Teaser Ad"},{"src":"work/active/02-story.jpg","label":"ستوري اليوم الوطني","sub":"National Day Story"},{"src":"work/active/03-quiz.jpg","label":"سؤال تفاعلي","sub":"Interactive Story"},{"src":"work/active/04-posts.jpg","label":"منشورات الحملة","sub":"Campaign Posts"}],"hue":152,"group":"marketing","featured":false,"spotlight":true,"kind":"اتجاه بصري"},{"id":"p-plastic","title":"نجيك وأنت بمكانك","client":"مصنع بلاستيك سعودي","year":"2026","category":"استراتيجية تسويق ومبيعات","kind":"خطة تسويقية","kicker":"B2B و B2C · سلة · 12 شهر","tags":["استراتيجية","حملات","سلة","B2B"],"summary":"استعادة المبيعات اليومية من 5–6 آلاف إلى 12–16 ألف ريال، وبناء شراء متكرر مع الأعمال والمنازل","description":"علامة سعودية لمنتجات البلاستيك ولوازم المنزل، لها حضور وسمعة، ومنتجات قوية بأسعار تنافسية وشحن سريع، ومتجر وتطبيق ونقاط بيع وقاعدة عملاء قائمة. وصلت مبيعاتها سابقًا إلى 16 ألف ريال يوميًا، ثم مرّت بتوقف وتستقر اليوم بين 5 و6 آلاف. الاستراتيجية تعيدها إلى مستواها السابق وأعلى: علاقة شراء متكررة مع المطاعم والبوفيهات ومكاتب العمل والمنازل، ورفع المبيعات اليومية إلى 12–16 ألف ريال.","cover":"","images":[],"hue":268,"group":"marketing","featured":false,"spotlight":true,"study":[{"kpis":[{"v":"5–6 آلاف → 12–16 ألف","l":"المبيعات اليومية المستهدفة"},{"v":"12 شهر","l":"مدى الخطة من الانطلاق لرمضان وما بعده"},{"v":"سلة · تطبيق · نقاط بيع","l":"منصات البيع القائمة"}]},{"h":"التحدي","items":["فجوة بين ما تحققه العلامة وما حققته سابقًا: المنتج والسعر والسمعة موجودة، لكن المبيعات أقل من ثلث ذروتها","بيانات غير مستغلة: طلبات وعملاء وسلات متروكة وحملات سابقة، لم تُحوَّل بعد إلى قرارات تسويقية","عملاء يشترون من غيرها: المطاعم والبوفيهات والشركات تستهلك هذه المنتجات يوميًا، وكثير منها يشتري من وسطاء","موسم قريب: رمضان على بُعد أشهر، وهو ذروة الطلب على منتجات التقديم والتغليف"]},{"h":"الأهداف","items":["رفع المبيعات اليومية من 5–6 آلاف إلى 12–16 ألف ريال","فهم أسباب ارتفاع المبيعات السابق، وبناء الخطة على عوامل النجاح ومعالجة نقاط الضعف","بناء قاعدة عملاء أعمال بفاتورة توريد شهرية","رفع أداء المتجر الإلكتروني والتطبيق كقناة البيع الأولى","تقوية الظهور الحالي في بحث قوقل وظهور المنتجات في Google Shopping Ads","استثمار موسم رمضان لاكتساب عملاء يستمرون بعده","ظهور موحد للعلامة يدعم المبيعات الرقمية ونقاط البيع"]},{"h":"البيانات أولًا","p":"لدى العلامة كنز من البيانات، فبدل افتراض الجمهور تبدأ الخطة بقراءة ما يقوله العملاء بمشترياتهم."},{"table":[["الطلبات السابقة","حجم الطلبات، ومتوسط قيمتها، وتكرار الشراء"],["العملاء السابقون","الشرائح، والأعلى قيمة، والمتكررون، ومن توقفوا عن الشراء"],["السلات المتروكة","المنتجات التي اهتم بها العميل ولم يشترها، وفرص إعادة الاستهداف"],["المنتجات الأكثر طلبًا","ما يُبنى حوله العروض والباقات، وما يجذب العميل الجديد"],["المواسم والأوقات","متى يرتفع الطلب، وأي المنتجات ترتبط بالمواسم، ومتى يكون العميل أكثر استعدادًا للشراء"]]},{"h":"ركائز بنيت عليها الخطة التسويقية","table":[["المنتجات استهلاكية، والعميل يحتاجها مرة بعد مرة","القيمة الحقيقية في العميل المتكرر، لا في الطلب الواحد"],["المطاعم والبوفيهات والمكاتب تشتري كل شهر","أولوية لقطاع الأعمال وفاتورة التوريد الشهرية"],["المبيعات وصلت سابقًا إلى 16 ألف ريال يوميًا","الهدف واقعي ومثبت، والمطلوب استعادة عوامل نجاحه"],["تجهيزات رمضان تبدأ قبل الشهر بأسابيع","البيع يبدأ قبل الموسم لا خلاله"]]},{"h":"طلب واحد يعني عميل للأبد"},{"p":"بدل التنافس على السعر في كل صفقة، تُبنى الخطة على علاقة توريد مستمرة. كل عميل أعمال يُكسب مرة، ويطلب كل شهر."},{"h":"التموضع","p":"مصنع بلاستيكات سعودي يورّد للعميل مباشرة، بسعر المصنع."},{"h":"الجمهور حسب الأولوية","table":[["1 · المطاعم","تغليف وتوصيل وتقديم وتخزين بكميات منتظمة · أعلى تكرار شراء"],["2 · البوفيهات وجهات الإعاشة","صواني وأطقم تقديم وحافظات بالكميات · أعلى قيمة طلب في المواسم"],["3 · مكاتب العمل","تجهيز مطبخ الشركة والضيافة وإفطار الموظفين · فئة غير مخدومة"],["4 · المنازل","جودة تدوم بسعر معقول · حجم ودعم للعلامة ونقاط البيع"],["الجمعيات الخيرية","سلال إفطار صائم بالكميات · طلب موسمي كبير في رمضان"]]},{"h":"ركائز الرسائل","table":[["السعر","هامش وسيط 0٪، سعر المصنع مباشرة"],["الاستمرارية","توريد لا ينقطع من إنتاج محلي"],["السهولة","يوصلك كل شهر بدون ما تطلب"],["الجودة","آمن غذائيًا ويتحمل ضغط المطابخ التجارية"],["الانتماء","صناعة سعودية"]]},{"h":"ثلاثة قرارات استراتيجية","items":["الأعمال أولًا: نقل التركيز من المنازل إلى قطاع الأعمال، حيث تكرار الشراء أعلى وميزة المصنع أوضح","التطبيق يطلب عنك: توريد مجدول يصل تلقائيًا، وإعادة الطلب بضغطة، وتذكير قبل نفاد المخزون، وعروض حصرية لمستخدميه","موسم رمضان يبدأ قبل رمضان: حجز كميات الموسم مبكرًا بسعر ثابت، ثم تحويل عميل الموسم إلى عقد شهري بعد العيد"]},{"h":"رحلة العميل والقنوات","table":[["الوعي","تيك توك · سناب شات · صناع محتوى · انستقرام"],["الاهتمام","محتوى خط الإنتاج · اختبارات المتانة · لينكدإن"],["الشراء","متجر سلة · Google Ads · Google Shopping Ads · واتساب أعمال · المبيعات الميدانية"],["التكرار","التطبيق · رسائل وإشعارات مجدولة · عقود التوريد"],["التوصية","برنامج الشركاء · تجارب العملاء"]]},{"h":"حملة الانطلاق: سعودي بدون هامش توريد!","p":"منتج سعودي يصلك من المصنع مباشرة، بسعر لا يمر على أي وسيط.","table":[["التشويق","لقطات للمنتج على رفوف الماركت بسعره المميز، وعائلات تشتريه، وكلمات ثقة لأنه سعودي"],["برنامج الشركاء","فواتير شهرية للجهات؛ الموظف يطلب لشركته ويختار باقة السنة"],["الإثبات","حضور المنتج على كل سفرة، وتجارب حقيقية من جانب العملاء"],["التوسع للمنازل","خيارات متعددة وجميلة للأكواب والسُّفر"]],"banner":true,"tone":"launch"},{"h":"حملة رمضان: الجندي المجهول للإفطار","p":"ما أحد ينتبه له على السفرة.. لكن بدونه ما فيه سفرة.","table":[["قبل رمضان","حجز الكميات قبل الموسم بأسعار مميزة"],["أول الشهر","باقات إفطار الصائمين للجمعيات والجهات والعزائم"],["العشر الأواخر","باقات عزائم العيد"],["بعد العيد","تحويل الجهات إلى عملاء دائمين، وإعادة استهدافهم بالفواتير الشهرية"]],"banner":true,"tone":"ramadan"},{"h":"استراتيجيات رفع المبيعات على المتجر","table":[["اكتساب العملاء","SEO، وإعلانات قوقل و Google Shopping Ads، وإعلانات تيك توك وسناب، وصناع محتوى، واختبار مستمر للقنوات"],["معدل التحويل","دراسة رحلة العميل، وكشف نقاط التسرب، وترتيب المتجر حسب فئة العميل، وعرض واضح للمقاسات والكميات"],["قيمة السلة","باقات لكل قطاع، ومنتجات مكمّلة، وترقية الكميات، وعروض مثل 4 + 1، وتوصيل مجاني عند حد معين"],["عرض المنتج","سعر واضح في كل القنوات، وإبراز التوصيل المجاني، وباقات مبنية على فهم العميل، وتصوير ومعالجة احترافية للمنتجات"],["الطلب الشهري","تفعيل التطبيق، وتوريد مجدول، وحملات رسائل لإعادة استهداف كل شريحة حسب دورة شرائها"],["السلات المتروكة","تذكير تلقائي، وكود خصم محدود، وتواصل مباشر مع عملاء الأعمال"]]},{"h":"مراحل الخطة","timeline":[["أكتوبر – ديسمبر","الانطلاق: تجهيز المتجر والتطبيق، والتشويق، وبرنامج الشركاء"],["يناير","رمضان قبل رمضان: حجز كميات الموسم وتجهيز الباقات وإنتاج المحتوى"],["رمضان","الجندي المجهول للإفطار: ذروة الطلب في المطاعم والبوفيهات والشركات"],["بعد العيد","من الموسم إلى العقد: تحويل الطلبات الموسمية إلى توريد شهري"],["بقية السنة","مواسم مستمرة: الأضحى والولائم، والصيف والفعاليات، والعودة للمدارس، واليوم الوطني"]]},{"h":"إطار القياس","table":[["المؤشر الرئيسي","متوسط المبيعات اليومية مقابل هدف 12–16 ألف ريال"],["العملاء","عدد حسابات الأعمال الجديدة، ونسبة العملاء بفاتورة شهرية"],["التكرار","معدل إعادة الطلب، ومستخدمو التطبيق النشطون"],["المتجر","معدل التحويل، ومتوسط قيمة السلة، ونسبة السلات المستردة"],["الكفاءة","تكلفة اكتساب العميل، والعائد على الإنفاق الإعلاني"],["الحضور","ترتيب المتجر في بحث قوقل، وظهور المنتجات في Google Shopping Ads"]]},{"p":"نراجع الأداء أسبوعيًا، وكل أسبوعين نحرّك الميزانية مع القنوات الأعلى نتيجة، وبعد كل حملة نلخّص وش تحقق ووش نعدّل."},{"h":"النتائج المتوقعة","items":["مبيعات يومية من 5–6 آلاف إلى 12–16 ألف ريال","عملاء كبار دائمون من المطاعم والبوفيهات والشركات بفاتورة توريد شهرية","النتائج الأولى في بحث قوقل عند البحث عن أي من منتجات المتجر","ظهور المنتجات في Google Shopping Ads بالصورة والسعر أعلى نتائج البحث","حضور مستمر على تيك توك وسناب شات عبر صناع محتوى وإعلانات ترويجية طوال الحملات","علامة موحدة ومميزة تعزز المبيعات الرقمية وفي نقاط البيع"]},{"h":"الأدوات","tools":["semrush","googleanalytics","googletagmanager","googlesearchconsole","googleads","meta"]},{"cta":"عندك منتج قوي ما وصل لعميله الحقيقي؟ خلنا نحوّله من صفقة.. إلى فاتورة كل شهر."}]},{"id":"p-plastic-copy","title":"نجيك وأنت بمكانك","client":"مصنع بلاستيك سعودي","year":"2026","category":"استراتيجية محتوى · كتابة إبداعية","kind":"محتوى إبداعي","kicker":"نبرة · سكربتات · رسائل","tags":["نبرة","سكربتات","رسائل","إعلانات"],"summary":"محتوى علامة واحدة يكلّم المطعم والشركة والبيت، بنفس الشخصية وبلغة تناسب كل واحد","description":"محتوى علامة لمصنع بلاستيك سعودي يكلّم صاحب المطعم، ومسؤول المشتريات، وربة البيت، بنفس الشخصية وبلغة تناسب كل واحد منهم.","cover":"","images":[],"hue":268,"group":"content","featured":false,"spotlight":false,"study":[{"kpis":[{"v":"دليل نبرة · 3 شعارات","l":"صوت العلامة"},{"v":"6 باقات · 21 رسالة","l":"ما يتكرر ويبيع"},{"v":"فيلمان · 4 إعلانات · 13 بنر","l":"ما يظهر على الشاشة"}]},{"h":"التحدي","p":"علامة واحدة تبيع لمطعم يطلب كل شهر، ولشركة تحتاج فاتورة رسمية، ولعائلة تجهز عزيمة. لو تكلمت بلغة واحدة ستخسر أحدهم، ولو تكلمت بثلاث لغات ستخسر هويتها."},{"h":"الحل: شخصية واحدة، ومستويان من اللغة","p":"الشخصية: مورّد تعرفه من سنين. قريب، واثق، عملي، وسعودي بفخر هادئ."},{"h":"وين وكيف نتكلم","table":[["السوشال والإعلانات والرسائل","لهجة سعودية بيضاء: «طلبك الشهري؟ لا تشيل همه، نجيك.»"],["المتجر وعروض الشركات","فصحى مبسطة ودافئة: «نوفر لمنشأتكم توريدًا شهريًا بسعر ثابت.»"]]},{"h":"كلمات اخترناها بدل غيرها","table":[["سعر المصنع","بدل «أرخص»"],["نجيك","بدل «يتم الشحن»"],["هلا [الاسم]","بدل «عزيزي العميل»"]]},{"q":"كل شهر بدون لا تقول.. نجيك وأنت بمكانك"},{"h":"الشعارات","table":[["الشعار الرئيسي","كل شهر بدون لا تقول.. نجيك وأنت بمكانك"],["حملة الانطلاق","سعودي بدون هامش توريد!"],["حملة رمضان","الجندي المجهول للإفطار"]]},{"h":"أسماء تبيع","table":[["باقة الطلبات (المطاعم)","كل طلب يطلع من مطبخك مغلّف صح"],["باقة الضيافة (البوفيهات)","عزيمتك كبيرة؟ تجهيزاتنا أكبر"],["باقة الدوام (المكاتب)","عرفان معاد يطلب! لأن مصنعنا يلبي"],["باقة الأجر (الجمعيات)","جهّز إفطار الصائمين بسعر المصنع"],["باقة السنة (الجهات)","فوترها للسنة كاملة"]]},{"h":"رسائل تبني عميلًا شهريًا","p":"كتبنا رحلة رسائل كاملة تتبع العميل من أول طلب حتى يصير طلبه شهريًا، مع نسخة للأفراد ونسخة رسمية للجهات."},{"h":"رحلة الرسائل","timeline":[["الترحيب","من أول طلب"],["ما بعد الشراء","يثبّت العلاقة"],["التذكير الشهري","قبل ما ينقطع الطلب"],["إعادة التنشيط","لمن توقف وما رجع"]]},{"h":"مثال: سلسلة السلة المتروكة","table":[["بعد ساعتين","هلا [الاسم]، سلتك لسا تنتظرك. [المنتج] محجوز لك، كمّل طلبك قبل ما تخلص الكمية"],["بعد يوم","عشان ما يفوتك طلبك، هذا كود خصم لك، صالح 48 ساعة فقط"],["بعد 3 أيام","معك [اسم الموظف]. واجهتك مشكلة في الدفع؟ أو تحتاج كمية أكبر بسعر خاص؟ متواجدة لمساعدتك حتى نصل لحل يرضيك"]]},{"p":"الرسالة الثالثة تنقل العميل من نظام آلي إلى شخص حقيقي، لأن عميل الأعمال يتوقف غالبًا لسؤال، لا لعدم اهتمام."},{"banner":true,"tone":"ramadan","h":"فيلم رمضان: الجندي المجهول للإفطار","p":"60 ثانية. الساعة الأخيرة قبل الإفطار في أربعة أماكن: مطبخ مطعم في ذروته، ومتطوعون يوزعون الوجبات عند الإشارة، وسفرة موظفين في شركة، وطفل يرتب الأكواب في بيت. الكل يركض ليجهز السفرة.\n\nثم يُرفع الأذان. كل شيء يتوقف: لا موسيقى، ولا نص، ولا شعار.\n\nبعدها لقطات بطيئة لكوب يُرفع، ومنديل يُفرد، وعلبة تنفتح.","items":["المطعم: حجز مبكر قبل الزحمة","المتطوعون: باقة الأجر لإفطار الصائمين","المكتب: باقة الدوام لسفرة الموظفين","البيت: عزائم العيد وتجهيز السفرة"],"q":"الجندي المجهول خلف كل سفرة"},{"banner":true,"tone":"launch","h":"فيديو الانطلاق: سعودي بدون هامش توريد!","p":"40 ثانية. نبدأ من رف الماركت حيث يعرف الناس المنتج، ونسمع عائلات وصاحب مطعم يقولون بكلامهم ليش يثقون فيه. ثم نقطع إلى خط الإنتاج، والسيارة تطلع من المصنع إلى باب البيت والمطعم.","q":"المنتج اللي تثق فيه.. صار يوصلك من المصنع مباشرة. بسعره الحقيقي"},{"banner":true,"tone":"ad","h":"إعلان قصير: خلص المخزون","p":"15 ثانية للمطاعم. يد تمد لرف فاضي، والطلبات ما وقفت. الباب ينفتح، والمندوب يدخل بالكراتين قبل ما يطلب أحد.","q":"خلص المخزون بس فاتورتك الشهرية المجدولة .. وصلت"},{"cta":"عندك علامة تبيع لأكثر من جمهور؟ نثبّت لها شخصية واحدة، ولغة تناسب كل واحد منهم."}]},{"id":"p-backstreet","title":"باك ستريت","client":"باك ستريت","year":"2025","category":"هوية بصرية","kind":"هوية بصرية","kicker":"هوية بصرية · إيفنت فود ترك","tags":["هوية بصرية","شعار","فود ترك","إيفنت","شارع"],"summary":"شعار وهوية بصرية لإيفنت فود ترك بأجواء الزقاق والشارع الخلفي.","description":"هوية بصرية لإيفنت باك ستريت — تجمع فود ترك بطابع الباك ستريت والأزقة.\nالشعار بجرافيتي وردي جريء مع كلمة Street بخط سيرف داخل كبسولة، على خلفية نعناعية أو فوق مشهد الفود ترك.\nمن الظهور على الشارع، للوكب الأسود والأبيض — طاقة حضرية تناسب الحدث والمكان.","cover":"work/backstreet/00-cover.png","images":[{"src":"work/backstreet/01-logo-color.png","label":"الشعار الملوّن","sub":"Color Logo"},{"src":"work/backstreet/02-logo-mono.png","label":"الشعار الأحادي","sub":"Mono Logo"}],"hue":336,"group":"identity","featured":false,"spotlight":true},{"id":"p-durriyah","title":"درية","client":"درية","year":"2025","category":"هوية بصرية","kind":"هوية بصرية","kicker":"هوية بصرية · جلابيات وفساتين","tags":["هوية بصرية","شعار","خط عربي","أزياء","جلابيات"],"summary":"شعار وهوية بصرية لبراند جلابيات وفساتين باسم درية.","description":"شعار وهوية بصرية لبراند درية، جلابيات وفساتين.\nالكلمة بالعربي بخط ثلث أنيق مع تشكيل ونقاط معينية، وبالإنجليزي Durriya بخط سيرف فاخر.\nمن الظهور على خلفية البوتيك، للشعار الأسود على الأبيض — لمسة هادئة وفخمة تناسب الأناقة النسائية.","cover":"work/durriyah/00-cover.png","hue":34,"group":"identity","featured":false,"spotlight":true,"images":[{"src":"work/durriyah/01-logo.png","label":"الشعار الأساسي","sub":"Primary Logo"}]}],"works":[],"services":[{"id":"s1","title":"بناء الهويات البصرية","desc":"شعار ونظام بصري متكامل يشتغل بثبات على كل نقطة تواصل.","icon":"layers"},{"id":"s2","title":"بناء الخطط والاستراتيجيات التسويقية","desc":"أبني خطط تسويقية ودراسات سوق وكي بي آيز تربط الفكرة بالنتيجة.","icon":"spark"},{"id":"s3","title":"إطلاق الحملات الترويجية","desc":"من الفكرة للإطلاق: حملات ترويج وتتبع وتحسين ظهور.","icon":"megaphone"},{"id":"s4","title":"كتابة المحتوى والنصوص الإبداعية","desc":"أكتب محتوى ونصوص إبداعية تلامس المستخدم وتفهم احتياجاته.","icon":"type"},{"id":"s5","title":"بناء الواجهات وتطوير وتهيئة الأنظمة","desc":"مواقع وأنظمة سهلة، أبرمجها وأهيئها عشان تشتغل بسلاسة.","icon":"phone"}],"contacts":[{"id":"c2","type":"whatsapp","label":"واتساب","url":"https://wa.me/966590187528"},{"id":"c1","type":"email","label":"lamaalmushyqih@gmail.com","url":"lamaalmushyqih@gmail.com"},{"id":"c3","type":"instagram","label":"انستقرام","url":"https://instagram.com/inspirelama"},{"id":"c5","type":"linkedin","label":"لينكدإن","url":"https://www.linkedin.com/in/lama-almushyqih"}]}</script>
 
@@ -1026,7 +937,6 @@ footer{padding:40px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--f
 <script data-own>
 (function(){
 const DATA_EL=document.getElementById('pf-data');
-const PRISTINE=document.documentElement.cloneNode(true);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let kickLenis=()=>{};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1508,7 +1418,7 @@ function chaseMore(){
   if(!btn||!slot) return;
   const open=btn.getAttribute('aria-expanded')==='true';
   const navB=($('.nav-in')?.getBoundingClientRect().bottom||72)+10;
-  const busy=dashOpen||(typeof modalOpen==='function'&&modalOpen());
+  const busy=typeof modalOpen==='function'&&modalOpen();
   pinSlot(btn, slot, !busy && !btn.hidden && !open, navB);
   const head=document.querySelector('#showcase .show-head');
   let cover=false;
@@ -1802,7 +1712,7 @@ async function stkRefresh(force){
 function stkTeardown(){
   if(stk.raf){cancelAnimationFrame(stk.raf);stk.raf=0;}
   if(stk.ro){stk.ro.disconnect();stk.ro=null;}
-  if(stk.drag){stk.drag=null; lenis&&!dashOpen&&!modalOpen()&&lenis.start(); kickLenis();}
+  if(stk.drag){stk.drag=null; lenis&&!modalOpen()&&lenis.start(); kickLenis();}
   stk.bits=[];
 }
 function stkPlace(el,x,y){
@@ -1905,7 +1815,7 @@ function stkBind(el,grid){
     if(stk.drag!==el) return;
     el.classList.remove('hold');
     stk.drag=null;
-    lenis&&!dashOpen&&!modalOpen()&&lenis.start();
+    lenis&&!modalOpen()&&lenis.start();
     kickLenis();
     if(moved) el.dataset.moved='1';
     const s=el._m?.s||80;
@@ -2064,7 +1974,7 @@ function closeModal(){
   if(!modalOpen()) return;
   modal.classList.remove('open','stk-lb');
   document.documentElement.classList.remove('modal-on');
-  lenis&&!dashOpen&&lenis.start();
+  lenis&&lenis.start();
   kickLenis();
   if(lastFocus&&lastFocus.isConnected) lastFocus.focus(); lastFocus=null;
   chaseMore();
@@ -2129,7 +2039,7 @@ function holdPageScroll(e){
 modal.addEventListener('wheel',holdPageScroll,{passive:false});
 modal.addEventListener('touchmove',holdPageScroll,{passive:false});
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(modalOpen())closeModal();else if(dashOpen)closeDash();else if($('#gate')?.classList.contains('open')) hideGate();return;}
+  if(e.key==='Escape'){if(modalOpen())closeModal();return;}
   /* حصر التركيز داخل المودال وهو مفتوح */
   if(e.key==='Tab'&&modalOpen()){
     const f=$$('a[href],button:not([disabled]),input,textarea,select,[tabindex]:not([tabindex="-1"])',mcard).filter(el=>el.offsetParent!==null||el===mcard.firstElementChild);
@@ -2218,7 +2128,7 @@ function motion(){
     lenis=new window.Lenis({
       lerp:.12,
       smoothWheel:true,
-      prevent:node=>!!(node&&node.closest&&node.closest('[data-lenis-prevent],.m-scroll,.modal,.dash'))
+      prevent:node=>!!(node&&node.closest&&node.closest('[data-lenis-prevent],.m-scroll,.modal'))
     });
     if(G&&ST) lenis.on('scroll',ST.update);
     let lid=0, live=false;
@@ -2282,258 +2192,9 @@ function motion(){
   else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){fin.classList.add('write');o.disconnect();}}),{threshold:.35}).observe(fin);
 }
 
-/* ---------------- dashboard ---------------- */
-let ART=null, dashOpen=false, dtab='profile', dirty=false, openItems=new Set();
-const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3200);};
-const getP=p=>p.split('.').reduce((o,k)=>o?.[k],S);
-function setP(p,v){const ks=p.split('.'),last=ks.pop();const o=ks.reduce((o,k)=>o?.[k],S);if(o)o[last]=v;}
-function markDirty(){dirty=true;const st=$('#dash-status');st.textContent='فيه تعديلات ما انتشرت';st.classList.add('dirty');}
-function markClean(){dirty=false;const st=$('#dash-status');st.textContent='كل شي منشور';st.classList.remove('dirty');}
-let rT; const soon=()=>{clearTimeout(rT);rT=setTimeout(render,200);};
-/* حجم الهيكل ثابت، فنقيسه مرة واحدة بدل إعادة بناء الصفحة كلها كل مرة */
-let shellLen=0;
-function estSize(){const j=JSON.stringify(S).length; if(!shellLen) shellLen=buildHTML().length-j; return shellLen+j;}
-
-const F={
- text:(l,p,ph='',cls='')=>`<label class="f ${cls}"><span>${l}</span><input data-path="${p}" value="${esc(getP(p))}" placeholder="${esc(ph)}"></label>`,
- area:(l,p,r=3,cls='full',lines=false)=>`<label class="f ${cls}"><span>${l}</span><textarea rows="${r}" data-path="${p}" ${lines?'data-lines':''}>${esc(lines?(getP(p)||[]).join('\n'):getP(p))}</textarea></label>`,
- sel:(l,p,opts,cls='')=>`<label class="f ${cls}"><span>${l}</span><select data-path="${p}">${opts.map(([v,x])=>`<option value="${v}" ${getP(p)===v?'selected':''}>${x}</option>`).join('')}</select></label>`,
- chk:(l,p,cls='')=>`<label class="f f-check ${cls}"><input type="checkbox" data-path="${p}" ${getP(p)?'checked':''}><span>${l}</span></label>`
-};
-const imgBox=(src,rmPath,video)=>{const u=esc(safeUrl(src));return `<div class="imgbox">${u?(video?`<video src="${u}" muted autoplay loop playsinline></video>`:`<img src="${u}" alt="">`):'<span class="ph" style="--h:260"></span>'}${rmPath?`<button type="button" data-act="rmimg" data-path="${esc(rmPath)}" aria-label="حذف الصورة">${svg('x',14)}</button>`:''}</div>`;};
-const upl=(p,mode,label,accept='image/*',multi=false)=>`<button class="upl" type="button" data-act="upload" data-path="${esc(p)}" data-mode="${mode}" data-accept="${accept}" ${multi?'data-multi':''}>${label}</button>`;
-const ctrl=p=>`<span class="row-actions"><button class="mini-btn" type="button" data-act="up" data-path="${esc(p)}" aria-label="تحريك لفوق">${svg('up',16)}</button><button class="mini-btn" type="button" data-act="down" data-path="${esc(p)}" aria-label="تحريك لتحت">${svg('down',16)}</button><button class="mini-btn danger" type="button" data-act="del" data-path="${esc(p)}" aria-label="حذف">${svg('trash',16)}</button></span>`;
-const ICONS=[['layers','طبقات'],['megaphone','إعلان'],['grid','شبكة'],['phone','جوال'],['spark','إبداع'],['pen','قلم'],['cube','ثلاثي الأبعاد'],['play','فيديو'],['type','خطوط']];
-
-function renderDash(){
-  $$('.dash-nav [data-dt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.dt===dtab));
-  const B=$('#dash-body'); let h='';
-  if(dtab==='profile'){
-    const s=S.site;
-    h=`<h3>الملف الشخصي</h3><p class="hint">التعديلات تظهر على الصفحة خلفك مباشرة، واضغط "نشر التعديلات" عشان تنحفظ للزوار.</p>
-    <div class="fgrid">${F.text('الاسم','site.name')}${F.text('الاسم الحقيقي (كونتينر قلاس)','site.givenName')}${F.text('المسمى','site.role')}${F.text('سطر الترحيب','site.hello')}${F.text('المدينة','site.location')}
-    ${F.chk('متاح لمشاريع جديدة (نقطة خضراء)','site.available','full')}
-    ${F.area('العنوان الرئيسي (كل سطر يظهر كسطر مستقل)','site.headline',3)}
-    ${F.area('نبذة قصيرة تحت العنوان','site.intro',2)}
-    ${F.area('شرح "عني" — يظهر بعد ضغط "تبي اشرح لك وشلون يعني؟". **نص** لإبراز الكلمة، وسطر +++ إذا تبي مقدمة ظاهرة فوق الكونتينرز','site.bio',8)}
-    ${F.area('نقاط عنك (كل سطر نقطة)','site.facts',4,'full',true)}
-    <div class="f full"><span>الميموجي</span><p class="hint" style="margin:0">من الآيفون: افتح ستيكرات الميموجي، اضغط مطولاً على الوجه اللي تبيه وانسخه، والصقه في Notes واحفظه كصورة PNG. أو سجّل فيديو ميموجي قصير (أقل من 6 ميجا). الصورة الشفافة تعطي أفضل عمق وحركة.</p>
-    <div class="imgs">${s.memoji?imgBox(s.memoji,'site.memoji',s.memojiType==='video'):''}${upl('site.memoji','memoji',s.memoji?'تغيير':'ارفع الميموجي','image/*,video/*')}</div></div></div>`;
-  }
-  else if(dtab==='projects'){
-    h=`<h3>المشاريع</h3><p class="hint">المشروع المميز يظهر داخل الجوال ثلاثي الأبعاد، وأول مشروع بالترتيب ياخذ العرض الكامل.</p>`+
-    S.projects.map((p,i)=>`<details class="item" data-id="${p.id}" ${openItems.has(p.id)?'open':''}><summary><span class="thumb">${media(p)}</span><span class="grow">${esc(p.title||'مشروع بدون اسم')}</span>${p.featured?'<span class="tag">مميز</span>':''}${ctrl('projects.'+i)}</summary>
-      <div class="inner fgrid">${F.text('اسم المشروع',`projects.${i}.title`)}${F.text('العميل',`projects.${i}.client`)}${F.text('السنة',`projects.${i}.year`)}${F.sel('التبويب',`projects.${i}.group`,GROUP_OPTS)}${F.sel('نوع العمل',`projects.${i}.kind`,KIND_OPTS)}${F.text('التصنيف',`projects.${i}.category`)}
-      ${F.area('الوصف',`projects.${i}.description`,4)}
-      ${F.chk('اعرضه في أبرز الأعمال',`projects.${i}.spotlight`,'full')}
-      ${F.chk('اعرضه كمشروع مميز داخل الجوال',`projects.${i}.featured`,'full')}
-      <div class="f full"><span>صورة الغلاف</span><div class="imgs">${p.cover?imgBox(p.cover,`projects.${i}.cover`):''}${upl(`projects.${i}.cover`,'set',p.cover?'تغيير':'ارفع غلاف')}</div></div>
-      <div class="f full"><span>صور المشروع</span><div class="imgs">${(p.images||[]).map((src,j)=>imgBox(imgSrc(src),`projects.${i}.images.${j}`)).join('')}${upl(`projects.${i}.images`,'push','أضف صور','image/*',true)}</div></div></div></details>`).join('')+
-    `<button class="add-btn" type="button" data-act="add-project">+ إضافة مشروع</button>`;
-  }
-  else if(dtab==='works'){
-    h=`<h3>الأعمال المنفصلة</h3><p class="hint">تقدر ترفع أكثر من صورة مرة وحدة، كل صورة تصير عمل مستقل.</p><div class="wgrid">`+
-    S.works.map((w,i)=>`<div class="wcard">${imgBox(w.image,w.image?`works.${i}.image`:'')}<div class="imgs" style="margin:0">${upl(`works.${i}.image`,'set',w.image?'تغيير الصورة':'ارفع صورة')}</div>${F.text('العنوان',`works.${i}.title`)}${F.sel('التبويب',`works.${i}.group`,GROUP_OPTS)}${F.text('التصنيف',`works.${i}.category`)}${F.chk('اعرضه في أبرز الأعمال',`works.${i}.spotlight`,'full')}${ctrl('works.'+i)}</div>`).join('')+
-    `</div><div style="margin-top:14px">${upl('works','new-works','+ ارفع أعمال جديدة','image/*',true).replace('class="upl"','class="add-btn"')}</div>`;
-  }
-  else if(dtab==='services'){
-    h=`<h3>الخدمات</h3><p class="hint">أول خدمة تظهر بالبطاقة الكبيرة المضيئة.</p>`+
-    S.services.map((s,i)=>`<div class="item"><div class="inner fgrid" style="padding-top:16px">${F.text('اسم الخدمة',`services.${i}.title`)}${F.sel('الأيقونة',`services.${i}.icon`,ICONS)}${F.area('الوصف',`services.${i}.desc`,2)}<div class="full">${ctrl('services.'+i)}</div></div></div>`).join('')+
-    `<button class="add-btn" type="button" data-act="add-service">+ إضافة خدمة</button>`;
-  }
-  else if(dtab==='contacts'){
-    h=`<h3>وسائل التواصل</h3><p class="hint">للبريد اكتب الإيميل فقط، ولواتساب استخدم رابط wa.me مع رقمك.</p>`+
-    S.contacts.map((c,i)=>`<div class="item"><div class="inner fgrid" style="padding-top:16px">${F.sel('النوع',`contacts.${i}.type`,Object.entries(CT).map(([k,v])=>[k,v[1]]))}${F.text('النص الظاهر',`contacts.${i}.label`)}${F.text('الرابط',`contacts.${i}.url`,'https://','full')}<div class="full">${ctrl('contacts.'+i)}</div></div></div>`).join('')+
-    `<button class="add-btn" type="button" data-act="add-contact">+ إضافة وسيلة تواصل</button>`;
-  }
-  else{
-    h=`<h3>الخاتمة والإعدادات</h3><p class="hint">الخاتمة: سطر عريض فوق، وتحته سطر بخط يدوي ينكتب قدام الزائر.</p><div class="fgrid">
-    ${F.text('السطر العريض','site.ctaBold')}${F.text('السطر المكتوب بخط يد','site.ctaScript')}
-    ${F.area('جملة الدعوة','site.ctaLine',2)}${F.text('نص الزر','site.ctaButton')}${F.text('إيميل الزر','site.ctaEmail')}
-    ${F.sel('لغة واتجاه الصفحة','site.dir',[['rtl','عربي (من اليمين)'],['ltr','English (LTR)']],'full')}</div>
-    <p class="hint" style="margin-top:20px">الحجم الحالي تقريباً: ${(estSize()/1048576).toFixed(1)} ميجا من 16.</p>
-    ${ART?'':'<p class="hint">أنت تشتغل على نسخة محلية: زر "تنزيل نسخة محدّثة" يحفظ ملف HTML جديد فيه تعديلاتك، استبدل به الملف الحالي.</p>'}`;
-  }
-  B.innerHTML=h;
-}
-
-const dashBody=$('#dash-body');
-dashBody.addEventListener('input',e=>{
-  const el=e.target, p=el.dataset.path; if(!p) return;
-  let v=el.type==='checkbox'?el.checked:el.value;
-  if(el.hasAttribute('data-lines')) v=v.split('\n').map(x=>x.trim()).filter(Boolean);
-  setP(p,v); markDirty();
-  if(/^projects\.\d+\.featured$/.test(p)&&v){const i=+p.split('.')[1];S.projects.forEach((x,j)=>x.featured=j===i);renderDash();}
-  if(p==='site.dir'||/\.(type|icon|featured)$/.test(p)) {render();return;}
-  soon();
-});
-dashBody.addEventListener('toggle',e=>{const d=e.target; if(d.matches?.('details[data-id]')) d.open?openItems.add(d.dataset.id):openItems.delete(d.dataset.id);},true);
-
-let pending=null; const fileIn=$('#file-in');
-dashBody.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-act]'); if(!b) return;
-  e.preventDefault(); e.stopPropagation();
-  const a=b.dataset.act, p=b.dataset.path;
-  if(a==='upload'){pending={p,mode:b.dataset.mode};fileIn.accept=b.dataset.accept;fileIn.multiple=b.hasAttribute('data-multi');fileIn.value='';fileIn.click();return;}
-  if(a==='add-project'){const id=uid();S.projects.push({id,title:'مشروع جديد',client:'',year:String(new Date().getFullYear()),category:'',kind:'هوية بصرية',group:'identity',description:'',cover:'',images:[],hue:Math.floor(Math.random()*360),featured:!S.projects.length});openItems.add(id);}
-  if(a==='add-service') S.services.push({id:uid(),title:'خدمة جديدة',desc:'',icon:'spark'});
-  if(a==='add-contact') S.contacts.push({id:uid(),type:'website',label:'موقعي',url:''});
-  if(a==='del'||a==='up'||a==='down'){
-    const ks=p.split('.'),i=+ks.pop(),arr=getP(ks.join('.'));
-    if(a==='del'){if(!confirm('متأكد تبي تحذفه؟'))return; arr.splice(i,1); if(ks[0]==='projects'&&arr.length&&!arr.some(x=>x.featured))arr[0].featured=true;}
-    else{const j=a==='up'?i-1:i+1; if(j<0||j>=arr.length)return; [arr[i],arr[j]]=[arr[j],arr[i]];}
-  }
-  if(a==='rmimg'){
-    const ks=p.split('.'),last=ks.pop(),parent=getP(ks.join('.'));
-    if(Array.isArray(parent)) parent.splice(+last,1); else parent[last]='';
-  }
-  markDirty(); renderDash(); render();
-});
-
-fileIn.addEventListener('change',async()=>{
-  const files=[...fileIn.files]; if(!files.length||!pending) return;
-  const {p,mode}=pending; toast('جاري تجهيز الصور…');
-  try{
-    for(const f of files){
-      if(mode==='memoji'){
-        const r=await prep(f,900,true); S.site.memoji=r.url; S.site.memojiType=r.type;
-      }else if(mode==='new-works'){
-        const r=await prep(f,1600); S.works.push({id:uid(),title:f.name.replace(/\.[^.]+$/,''),category:'',group:'identity',image:r.url,hue:260});
-      }else if(mode==='push'){
-        const r=await prep(f,1800); const arr=getP(p); if(Array.isArray(arr)) arr.push(r.url);
-      }else{
-        const r=await prep(f,1600); setP(p,r.url);
-      }
-    }
-    markDirty(); renderDash(); render(); toast('تمت الإضافة');
-  }catch(err){toast(err.message==='video'?'الفيديو أكبر من 6 ميجا، جرّب مقطع أقصر':'ما قدرت أقرأ الملف، جرّب صورة PNG أو JPG');}
-});
-function readURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
-/* createImageBitmap غير مدعوم في سفاري القديم، فنرجع لـ <img> */
-async function decodeImage(file){
-  if(window.createImageBitmap){
-    try{const b=await createImageBitmap(file); return {src:b,free:()=>b.close&&b.close()};}catch(e){}
-  }
-  const obj=URL.createObjectURL(file);
-  const img=new Image();
-  img.src=obj;
-  await (img.decode?img.decode():new Promise((res,rej)=>{img.onload=res;img.onerror=rej;}));
-  return {src:img,free:()=>URL.revokeObjectURL(obj)};
-}
-async function prep(file,max,alpha){
-  if(file.type.startsWith('video/')){ if(file.size>6e6) throw new Error('video'); return {url:await readURL(file),type:'video'}; }
-  const {src,free}=await decodeImage(file);
-  try{
-    const w=src.width||src.naturalWidth, h=src.height||src.naturalHeight;
-    if(!w||!h) throw new Error('image');
-    const k=Math.min(1,max/Math.max(w,h));
-    const c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
-    const ctx=c.getContext('2d'); if(!ctx) throw new Error('image');
-    ctx.drawImage(src,0,0,c.width,c.height);
-    let out=c.toDataURL('image/webp',.84);
-    if(!out.startsWith('data:image/webp')) out=alpha||file.type==='image/png'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.84);
-    return {url:out,type:'image'};
-  } finally { free(); }
-}
-
-function buildHTML(){
-  const c=PRISTINE.cloneNode(true);
-  ['head','body'].forEach(tag=>{const part=c.querySelector(tag); if(part)[...part.children].forEach(el=>{if(!el.hasAttribute('data-own'))el.remove();});});
-  c.setAttribute('dir',S.site.dir==='ltr'?'ltr':'rtl'); c.setAttribute('lang',S.site.dir==='ltr'?'en':'ar');
-  c.querySelector('title').textContent=`${S.site.name} | ${S.site.role}`;
-  const d=c.querySelector('#meta-desc'); if(d&&S.site.intro) d.setAttribute('content',S.site.intro);
-  c.querySelector('#pf-data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
-  return '<!DOCTYPE html>\n'+c.outerHTML;
-}
-
-$('#publish-btn').addEventListener('click',async()=>{
-  const html=buildHTML();
-  const btn=$('#publish-btn'), label=ART?'نشر التعديلات':'تنزيل نسخة محدّثة';
-  if(html.length>15.5*1048576&&ART){toast('الصفحة كبيرة، احذف بعض الصور أو الفيديو');return;}
-  /* نسخة محلية: ننزّل ملف HTML جديد فيه البيانات المحدّثة */
-  if(!ART){
-    try{
-      const blobUrl=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-      const a=document.createElement('a');
-      a.href=blobUrl; a.download=`${(S.site.name||'portfolio').trim()||'portfolio'}.html`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(blobUrl),8000);
-      markClean(); toast('تم تنزيل نسخة محدّثة، استبدل بها الملف الحالي');
-    }catch(e){toast('ما قدرت أنزّل الملف');}
-    return;
-  }
-  btn.disabled=true; btn.textContent='جاري النشر…';
-  try{ await ART.publish(html); markClean(); toast('انتشرت التعديلات'); }
-  catch(err){
-    const c=err&&err.code;
-    if(c==='conflict') toast('الصفحة تغيّرت من مكان ثاني، حدّث الصفحة وأعد المحاولة');
-    else if(c==='not_writer'||c==='not_granted'||c==='capability_disabled') toast('هذي النسخة للعرض فقط');
-    else if(c==='too_large') toast('الصفحة كبيرة، احذف بعض الصور');
-    else if(c==='rate_limited') toast('انتظر دقيقة وجرّب مرة ثانية');
-    else toast('ما تم النشر، جرّب مرة ثانية');
-  }finally{btn.disabled=false;btn.textContent=label;}
-});
-
-function openDash(){dashOpen=true;hideGate();$('#dash').classList.add('open');lenis&&lenis.stop();renderDash();chaseMore();}
-function closeDash(){if(dirty&&!confirm('عندك تعديلات ما انتشرت. تبي تقفل؟ (تبقى ظاهرة لين تحدّث الصفحة)'))return;dashOpen=false;$('#dash').classList.remove('open');lenis&&!modalOpen()&&lenis.start();kickLenis();chaseMore();}
-$('#dash-close').addEventListener('click',closeDash);
-$$('.dash-nav [data-dt]').forEach(b=>b.addEventListener('click',()=>{dtab=b.dataset.dt;renderDash();}));
-addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
-
-/* الدخول للوحة: رابط سري + كلمة سر فقط */
-const VAULT='#/lk/7f3a9c2e8b14/atelier';
-const PW='lama'+'0'.repeat(4);
-const GATE_OK='pf.studio';
-const isVault=()=>decodeURIComponent(location.hash||'')===VAULT;
-const unlocked=()=>{try{return sessionStorage.getItem(GATE_OK)==='1';}catch(e){return false;}};
-const remember=()=>{try{sessionStorage.setItem(GATE_OK,'1');}catch(e){}};
-function hideGate(){const g=$('#gate'); if(g) g.classList.remove('open'); lenis&&!dashOpen&&!modalOpen()&&lenis.start(); kickLenis();}
-function showGate(){
-  const g=$('#gate'), inp=$('#gate-pass');
-  if(!g) return;
-  g.classList.add('open');
-  lenis&&lenis.stop();
-  inp&&(inp.value='', setTimeout(()=>inp.focus(),80));
-}
-function checkVault(){
-  if(!isVault()){hideGate(); return;}
-  if(unlocked()){openDash(); return;}
-  showGate();
-}
-$('#gate-form')?.addEventListener('submit',e=>{
-  e.preventDefault();
-  const inp=$('#gate-pass'), card=$('#gate-form');
-  const ok=(inp?.value||'')===PW;
-  if(ok){remember(); openDash(); history.replaceState(null,'',VAULT);}
-  else{
-    card.classList.remove('bad'); void card.offsetWidth; card.classList.add('bad');
-    toast('كلمة السر غلط');
-    inp&&(inp.value='', inp.focus());
-  }
-});
-addEventListener('hashchange',checkVault);
-
-const STANDALONE=location.protocol==='file:'||/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
-async function gate(){
-  if(window.claude&&window.claude.use){
-    try{
-      const [u,a]=await Promise.all([claude.use('user'),claude.use('artifact')]);
-      ART=a;
-      if(ART){
-        if(STANDALONE) $('#publish-btn').textContent='تنزيل نسخة محدّثة';
-        checkVault();
-        return;
-      }
-    }catch(e){}
-  }
-  if(STANDALONE) $('#publish-btn').textContent='تنزيل نسخة محدّثة';
-  checkVault();
-}
-
 render();
 if(document.readyState==='loading') addEventListener('DOMContentLoaded',motion,{once:true});
 else motion();
-gate();
 })();
 </script>
 </body>
